@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "985665279307",
+    "project_id": "first-app-1-45f0b",
+    "storage_bucket": "first-app-1-45f0b.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:985665279307:android:bb1339f14be198812904ce",
+        "android_client_info": {
+          "package_name": "com.firstapplication.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAeImT-jPybuQMbzmv7HCkY56Zn5a1dxsE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

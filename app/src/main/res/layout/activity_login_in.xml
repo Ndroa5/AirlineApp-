@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:tools="http://schemas.android.com/tools"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="#F2F2F2">
+
+  <ImageView
+    android:id="@+id/imageView3"
+    android:layout_width="118dp"
+    android:layout_height="181dp"
+    android:layout_marginTop="4dp"
+    android:scaleType="centerCrop"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintHorizontal_bias="0.89"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent"
+    app:srcCompat="@drawable/profile" />
+
+  <TextView
+    android:id="@+id/textView3"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/hi_nplease_login"
+    android:layout_marginStart="32dp"
+    android:layout_marginTop="32dp"
+    android:textSize="30sp"
+    android:textStyle="bold"
+    android:textColor="@color/blue"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:orientation="vertical"
+    android:padding="32dp"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/imageView3"
+    app:layout_constraintVertical_bias="0.083">
+
+    <TextView
+      android:id="@+id/textView4"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="Email"
+      android:textColor="@color/blue"
+      android:textSize="20sp"
+      android:textStyle="bold" />
+
+    <EditText
+      android:id="@+id/editTextTextPersonName"
+      android:layout_width="match_parent"
+      android:layout_height="50dp"
+      android:layout_marginTop="12dp"
+      android:background="@drawable/edittext_background"
+      android:ems="10"
+      android:hint="@string/enter_your_email"
+      android:inputType="textPersonName"
+      android:padding="12dp"
+      android:textColor="#707070"
+      android:textSize="18sp" />
+
+    <TextView
+      android:id="@+id/textViewPassword"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="32dp"
+      android:text="@string/password"
+      android:textColor="@color/blue"
+      android:textSize="20sp"
+      android:textStyle="bold" />
+
+    <EditText
+      android:id="@+id/editTextTextPassword"
+      android:layout_width="match_parent"
+      android:layout_height="50dp"
+      android:layout_marginTop="12dp"
+      android:background="@drawable/edittext_background"
+      android:ems="10"
+      android:hint="@string/enter_your_password"
+      android:inputType="textPassword"
+      android:padding="12dp"
+      android:textColor="#707070"
+      android:textSize="18sp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+      android:id="@+id/button_login"
+      style="@android:style/Widget.Button"
+      android:layout_width="match_parent"
+      android:layout_height="50dp"
+      android:layout_marginTop="32dp"
+      android:background="@drawable/blue_bg"
+      android:text="@string/log_in"
+      android:textColor="#ffffff"
+      android:textSize="25sp"
+      android:textStyle="bold" />
+
+    <androidx.appcompat.widget.AppCompatButton
+      android:id="@+id/button_signup"
+      style="@android:style/Widget.Button"
+      android:layout_width="match_parent"
+      android:layout_height="50dp"
+      android:layout_marginTop="32dp"
+      android:background="@drawable/blue_bg"
+      android:text="@string/singup"
+      android:textColor="#ffffff"
+      android:textSize="25sp"
+      android:textStyle="bold" />
+  </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
