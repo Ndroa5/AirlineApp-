@@ -4,22 +4,18 @@ import java.io.Serializable;
 
 public class Location implements Serializable
 {
-    private int Id;
+    private long Id;
     private String Name;
 
     public Location(){
 
     }
 
-  public int getId() {
-    return Id;
-  }
+    public long getId() { return Id; }
+    public void setId(long id) { Id = id; }
 
-  public void setId(int id) {
-    Id = id;
-  }
 
-  @Override
+    @Override
   public String toString() {
     return Name;
   }

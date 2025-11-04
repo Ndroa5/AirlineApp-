@@ -1,467 +1,83 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  android:background="@color/lihtGrey"
-  android:fitsSystemWindows="true"
-  tools:context=".Activity.MainActivity">
-
-  <ScrollView
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="16dp">
 
-    <LinearLayout
+  <LinearLayout
+      android:orientation="vertical"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:orientation="vertical" >
+      android:layout_height="wrap_content">
 
-      <androidx.constraintlayout.widget.ConstraintLayout
+    <EditText
+        android:id="@+id/airlineNameEdit"
+        android:hint="Airline Name"
         android:layout_width="match_parent"
-        android:background="@drawable/blue_bg_button_corner"
-        android:layout_height="240dp">
+        android:layout_height="wrap_content"
+        android:inputType="text" />
 
-        <ImageView
-          android:id="@+id/imageView2"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:layout_marginTop="8dp"
-          android:layout_marginEnd="8dp"
-          app:layout_constraintEnd_toEndOf="parent"
-          app:layout_constraintStart_toStartOf="parent"
-          app:layout_constraintTop_toTopOf="parent"
-          app:srcCompat="@drawable/world" />
-
-        <ImageView
-          android:id="@+id/imageView3"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:layout_marginStart="24dp"
-          android:layout_marginTop="48dp"
-          app:layout_constraintStart_toStartOf="parent"
-          app:layout_constraintTop_toTopOf="parent"
-          app:srcCompat="@drawable/profile" />
-
-        <TextView
-          android:id="@+id/textView4"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:text="Alex Johnson"
-          android:textColor="@color/white"
-          android:textStyle="bold"
-          android:layout_marginStart="8dp"
-          app:layout_constraintBottom_toBottomOf="@+id/imageView3"
-          app:layout_constraintStart_toEndOf="@+id/imageView3"
-          app:layout_constraintTop_toTopOf="@+id/imageView3" />
-
-        <ImageView
-          android:id="@+id/imageView4"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:layout_marginEnd="24dp"
-          app:layout_constraintBottom_toBottomOf="@+id/imageView3"
-          app:layout_constraintEnd_toEndOf="parent"
-          app:layout_constraintTop_toTopOf="@+id/imageView3"
-          app:srcCompat="@drawable/bell_icon" />
-
-        <TextView
-          android:id="@+id/textView5"
-          android:layout_width="wrap_content"
-          android:layout_height="wrap_content"
-          android:text="Let's explore the world\n with us!!!"
-          android:textStyle="bold"
-          android:textColor="@color/white"
-          android:textSize="25sp"
-          app:layout_constraintBottom_toBottomOf="parent"
-          app:layout_constraintStart_toStartOf="@+id/imageView3"
-          app:layout_constraintTop_toBottomOf="@+id/imageView3" />
-      </androidx.constraintlayout.widget.ConstraintLayout>
-
-      <LinearLayout
+    <EditText
+        android:id="@+id/arriveTimeEdit"
+        android:hint="Arrive Time (e.g. 2h 45m)"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/white_bg"
-        android:elevation="3dp"
-        android:layout_margin="24dp"
-        android:padding="16dp"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:inputType="text" />
 
-        <TextView
-          android:id="@+id/textView6"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:textColor="@color/black"
-          android:text="From" />
+    <EditText
+        android:id="@+id/dateEdit"
+        android:hint="Date (e.g. 24 Aug, 2024)"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-          android:layout_width="match_parent"
-          android:background="@drawable/light_grey_bg"
-          android:layout_marginTop="8dp"
-          android:layout_height="50dp">
+    <EditText
+        android:id="@+id/numberSeatEdit"
+        android:hint="Number of Seats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="number" />
 
-          <ImageView
-            android:id="@+id/imageView5"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/from_ic" />
+    <EditText
+        android:id="@+id/priceEdit"
+        android:hint="Price (e.g. 250)"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="numberDecimal"
+        android:layout_marginTop="8dp" />
 
-          <Spinner
-            android:id="@+id/fromSp"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/imageView5"
-            app:layout_constraintTop_toTopOf="parent" />
 
-          <ProgressBar
-            android:id="@+id/progressBarFrom"
-            style="?android:attr/progressBarStyleSmall"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.498"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.5" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-        <TextView
+    <EditText
+        android:id="@+id/logoUrlEdit"
+        android:hint="Logo URL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textUri" />
 
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:textColor="@color/black"
-          android:layout_marginTop="16dp"
-          android:text="To" />
+    <Spinner
+        android:id="@+id/fromSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-          android:layout_width="match_parent"
-          android:background="@drawable/light_grey_bg"
-          android:layout_marginTop="8dp"
-          android:layout_height="50dp">
+    <Spinner
+        android:id="@+id/toSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
 
-          <ImageView
-            android:id="@+id/imageView6"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/to_ic" />
+    <Spinner
+        android:id="@+id/classSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
 
-          <Spinner
-            android:id="@+id/toSp"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/imageView6"
-            app:layout_constraintTop_toTopOf="parent" />
-
-          <ProgressBar
-            android:id="@+id/progressBarTo"
-            style="?android:attr/progressBarStyleSmall"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.498"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.5" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <LinearLayout
-          android:layout_width="match_parent"
-          android:layout_height="match_parent"
-          android:layout_marginTop="16dp"
-          android:orientation="horizontal">
-
-          <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_weight="0.5"
-            android:layout_marginEnd="12dp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-              android:id="@+id/textView7"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:text="@string/passengers"
-              android:textColor="@color/black" />
-
-            <LinearLayout
-              android:layout_width="match_parent"
-              android:layout_height="50dp"
-              android:layout_marginTop="8dp"
-              android:background="@drawable/light_grey_bg"
-              android:orientation="horizontal">
-
-              <ImageView
-                android:id="@+id/imageView7"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="8dp"
-                app:srcCompat="@drawable/passenger_ic" />
-
-              <TextView
-                android:id="@+id/minusAdultBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="-"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-              <TextView
-                android:id="@+id/AdultTxt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1 Adult"
-                android:textColor="@color/black" />
-
-              <TextView
-                android:id="@+id/plusAdultBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="+"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-            </LinearLayout>
-          </LinearLayout>
-
-          <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_weight="0.5"
-            android:gravity="center"
-            android:layout_marginStart="12dp"
-            android:orientation="vertical">
-
-            <TextView
-
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:text="@string/passengers"
-              android:visibility="invisible"
-              android:textColor="@color/black" />
-
-            <LinearLayout
-              android:layout_width="match_parent"
-              android:layout_height="50dp"
-              android:layout_marginTop="8dp"
-              android:background="@drawable/light_grey_bg"
-              android:orientation="horizontal">
-
-              <ImageView
-
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="8dp"
-                app:srcCompat="@drawable/passenger_ic" />
-
-              <TextView
-                android:id="@+id/minusChildBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_gravity="center"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="-"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-              <TextView
-                android:id="@+id/childTxt"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1 Child"
-                android:textColor="@color/black" />
-
-              <TextView
-                android:id="@+id/plusChildBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="+"
-                android:textColor="@color/black"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-            </LinearLayout>
-          </LinearLayout>
-        </LinearLayout>
-        <LinearLayout
-          android:layout_width="match_parent"
-          android:layout_height="match_parent"
-          android:layout_marginTop="16dp"
-          android:orientation="horizontal">
-
-          <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_weight="0.5"
-            android:layout_marginEnd="12dp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:text="Departure date"
-              android:textColor="@color/black" />
-
-            <LinearLayout
-              android:layout_width="match_parent"
-              android:layout_height="50dp"
-              android:layout_marginTop="8dp"
-              android:background="@drawable/light_grey_bg"
-              android:orientation="horizontal">
-
-              <ImageView
-
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="8dp"
-                app:srcCompat="@drawable/calendar_ic" />
-
-              <TextView
-                android:id="@+id/departureDateTxt"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="-"
-                android:gravity="center"
-                android:textColor="@color/black" />
-
-            </LinearLayout>
-          </LinearLayout>
-
-          <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_weight="0.5"
-            android:gravity="center"
-            android:layout_marginStart="12dp"
-            android:orientation="vertical">
-
-            <TextView
-
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:text="Return data"
-
-              android:textColor="@color/black" />
-
-            <LinearLayout
-              android:layout_width="match_parent"
-              android:layout_height="50dp"
-              android:layout_marginTop="8dp"
-              android:background="@drawable/light_grey_bg"
-              android:orientation="horizontal">
-
-              <ImageView
-
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginStart="8dp"
-                app:srcCompat="@drawable/calendar_ic" />
-
-              <TextView
-                android:id="@+id/returnDateTxt"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="-"
-                android:textColor="@color/black" />
-
-            </LinearLayout>
-          </LinearLayout>
-        </LinearLayout>
-        <TextView
-
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:textColor="@color/black"
-          android:layout_marginTop="16dp"
-          android:text="Class" />
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-          android:layout_width="match_parent"
-          android:background="@drawable/light_grey_bg"
-          android:layout_marginTop="8dp"
-          android:layout_height="50dp">
-
-          <ImageView
-            android:id="@+id/imageView8"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/seat_black_ic" />
-
-          <Spinner
-            android:id="@+id/classSp"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/imageView8"
-            app:layout_constraintTop_toTopOf="parent" />
-
-          <ProgressBar
-            android:id="@+id/progressBarClass"
-            style="?android:attr/progressBarStyleSmall"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.498"
-            app:layout_constraintStart_toEndOf="@+id/imageView8"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.5" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-        <androidx.appcompat.widget.AppCompatButton
-          android:id="@+id/addBtn"
-          android:layout_marginTop="16dp"
-          style="@android:style/Widget.Button"
-          android:background="@drawable/blue_bg"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:text="Add Flight"
-          android:textStyle="bold"
-          android:textSize="18sp"
-          android:textColor="@color/white"/>
-      </LinearLayout>
-    </LinearLayout>
-  </ScrollView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/addBtn"
+        android:text="Add Flight"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/blue"
+        android:textColor="@color/white"
+        android:textStyle="bold" />
+  </LinearLayout>
+</ScrollView>

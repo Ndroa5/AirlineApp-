@@ -11,14 +11,14 @@ private ActivityIntroBinding binding;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
+    super.onCreate(savedInstanceState); //pozivanje roditeljske klase BaseActivity
     binding = ActivityIntroBinding.inflate(getLayoutInflater());
     setContentView(binding.getRoot());
 
-    // Kada se klikne na dugme "Get Started", vodi korisnika na LoginActivity
+
     binding.startBtn.setOnClickListener(v -> startActivity(new Intent(IntroActivity.this, LoginInActivity.class)));
 
-    binding.button2.setOnClickListener(v -> startActivity(new Intent(IntroActivity.this, GuestMainActivity.class)));
+    binding.guestBtn.setOnClickListener(v -> startActivity(new Intent(IntroActivity.this, GuestMainActivity.class)));
 
   }
 

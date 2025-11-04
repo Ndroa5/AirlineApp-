@@ -78,15 +78,20 @@ public class SeatListActivity extends BaseActivity
     seatAlphabetMap.put(5, "E");
     seatAlphabetMap.put(6, "F");
 
+    // ✅ fix null vrijednosti
+    String reservedSeats = flight.getReservedSeats();
+    if (reservedSeats == null) reservedSeats = "";
+
     for (int i = 0; i < numberSeat; i++) {
-      if (i % 7 == 0) {
-        row++;
-      }
+      if (i % 7 == 0) row++;
+
       if (i % 7 == 3) {
         seatList.add(new Seat(Seat.SeatStatus.EMPTY, String.valueOf(row)));
       } else {
         String seatName = seatAlphabetMap.get(i % 7) + row;
-        Seat.SeatStatus seatStatus = flight.getReservedSeats().contains(seatName) ? Seat.SeatStatus.UNAVAILABLE : Seat.SeatStatus.AVAILABLE;
+        Seat.SeatStatus seatStatus = reservedSeats.contains(seatName)
+                ? Seat.SeatStatus.UNAVAILABLE
+                : Seat.SeatStatus.AVAILABLE;
         seatList.add(new Seat(seatStatus, seatName));
       }
     }
@@ -95,7 +100,7 @@ public class SeatListActivity extends BaseActivity
       binding.numberSelectedTxt.setText(num + " Seat Selected");
       binding.nameSeatSelectedTxt.setText(selectedName);
       DecimalFormat df = new DecimalFormat("#.##");
-      price = (Double.valueOf(df.format(num * flight.getPrice())));
+      price = Double.valueOf(df.format(num * flight.getPrice()));
       this.num = num;
       binding.priceTxt.setText("$" + price);
     });
@@ -103,6 +108,7 @@ public class SeatListActivity extends BaseActivity
     binding.seatRecyclerview.setAdapter(seatAdapter);
     binding.seatRecyclerview.setNestedScrollingEnabled(false);
   }
+
 
   private void getIntentExtra() {
     flight = (Flight) getIntent().getSerializableExtra("flight");

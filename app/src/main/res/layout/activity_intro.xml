@@ -1,101 +1,103 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  xmlns:app="http://schemas.android.com/apk/res-auto"
-  xmlns:tools="http://schemas.android.com/tools"
-  android:id="@+id/main"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent"
-  tools:context=".Activity.IntroActivity">
-
-  <ImageView
-    android:id="@+id/imageView"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:scaleType="centerCrop"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent"
-    app:srcCompat="@drawable/intro_pic" />
-
-  <TextView
-    android:id="@+id/textView"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="20dp"
-    android:text="@string/skybird"
-    android:textColor="@color/white"
-    android:textSize="44sp"
-    android:textStyle="bold"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toTopOf="parent" />
-
-  <LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="36dp"
-    android:layout_marginEnd="36dp"
-    android:layout_marginBottom="112dp"
-    android:orientation="vertical"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent"
-    app:layout_constraintHorizontal_bias="0.0"
-    app:layout_constraintStart_toStartOf="parent">
+    android:layout_height="match_parent">
 
-    <!-- Dugme About Us dodato iznad ostalih dugmića -->
+  <!-- Pozadinska slika -->
+  <ImageView
+      android:id="@+id/imageView"
+      android:layout_width="0dp"
+      android:layout_height="0dp"
+      android:scaleType="centerCrop"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:srcCompat="@drawable/intro_pic" />
 
-    <androidx.appcompat.widget.AppCompatButton
-      android:id="@+id/startBtn"
-      style="@android:style/Widget.Button"
-      android:layout_width="match_parent"
+  <!-- Skybird naslov -->
+  <TextView
+      android:id="@+id/textSkybird"
+      android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginStart="24dp"
-      android:layout_marginEnd="24dp"
-      android:background="@drawable/light_blue_btn_bg"
-      android:text="@string/get_started"
-      android:textColor="@color/blue"
-      android:textSize="18sp"
-      android:textStyle="bold" />
+      android:text="@string/skybird"
+      android:textColor="@color/white"
+      android:textSize="44sp"
+      android:textStyle="bold"
+      app:layout_constraintTop_toTopOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      android:layout_marginTop="65dp"/>
 
-    <androidx.appcompat.widget.AppCompatButton
-      android:id="@+id/button2"
-      style="@android:style/Widget.Button"
-      android:layout_width="match_parent"
+  <!-- Centrirani tekst Fly Anywhere + Experience the unparalleled -->
+  <LinearLayout
+      android:id="@+id/centerTextLayout"
+      android:layout_width="0dp"
       android:layout_height="wrap_content"
-      android:layout_marginStart="24dp"
-      android:layout_marginTop="24dp"
-      android:layout_marginEnd="24dp"
-      android:layout_marginBottom="8dp"
-      android:background="@drawable/light_blue_btn_bg"
-      android:text="@string/i_have_an_account"
-      android:textColor="@color/blue"
-      android:textSize="18sp"
-      android:textStyle="bold" />
+      android:orientation="vertical"
+      android:gravity="center"
+      app:layout_constraintTop_toBottomOf="@id/textSkybird"
+      app:layout_constraintBottom_toTopOf="@id/buttonLayout"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintVertical_bias="0.6"> <!-- Pomeramo dole -->
 
+    <TextView
+        android:id="@+id/textFlyAnywhere"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/fly_anywhere_with_us"
+        android:textColor="@color/white"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="8dp"/>
 
-
+    <TextView
+        android:id="@+id/textExperience"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/experience_the_unparalleled_world_of_flying"
+        android:textColor="@color/white"
+        android:gravity="center"/>
   </LinearLayout>
 
-  <TextView
-    android:id="@+id/textView2"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="@string/intro_tittle"
-    android:textAlignment="center"
-    android:textColor="@color/white"
-    android:textSize="31sp"
-    android:textStyle="bold"
-    tools:layout_editor_absoluteX="32dp"
-    tools:layout_editor_absoluteY="520dp" />
+  <!-- Dugmad skroz dole, jedno pored drugog -->
+  <LinearLayout
+      android:id="@+id/buttonLayout"
+      android:layout_width="0dp"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:gravity="center"
+      android:layout_margin="24dp"
+      app:layout_constraintBottom_toBottomOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintEnd_toEndOf="parent">
 
-  <TextView
-    android:id="@+id/textView3"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:text="@string/intro_subtittle"
-    android:textAlignment="center"
-    android:textColor="@color/white"
-    tools:layout_editor_absoluteX="31dp"
-    tools:layout_editor_absoluteY="607dp" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/startBtn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/get_started"
+        android:textColor="@color/blue"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:background="@drawable/light_blue_btn_bg"
+        android:layout_marginEnd="8dp"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/guestBtn"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="@string/i_have_an_account"
+        android:textColor="@color/blue"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:background="@drawable/light_blue_btn_bg"
+        android:layout_marginStart="8dp"/>
+  </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

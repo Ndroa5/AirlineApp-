@@ -2,13 +2,9 @@ package com.firstapplication.app.Activity;
 
 import android.os.Bundle;
 import android.view.View;
-import java.util.ArrayList;
-import androidx.activity.EdgeToEdge;
+import android.util.Log;
+
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.firstapplication.app.Adapter.FlightAdapter;
@@ -18,11 +14,11 @@ import com.firstapplication.app.databinding.ActivitySearchBinding;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
-import java.util.Queue;
 
 public class SearchActivity extends BaseActivity {
 
@@ -37,50 +33,13 @@ public class SearchActivity extends BaseActivity {
     setContentView(binding.getRoot());
 
     getIntentExtra();
-    initList();
+    initRecyclerView();
     setVariable();
+    fetchFlightsFromFirebase();
   }
 
   private void setVariable() {
-    binding.backBtn.setOnClickListener(v -> {
-      finish();
-    });
-  }
-
-  private void initList() {
-    DatabaseReference myRef = database.getReference("Flights");
-    ArrayList<Flight> list = new ArrayList<>();
-    Query query = myRef.orderByChild("from").equalTo(from);
-    query.addListenerForSingleValueEvent(new ValueEventListener() {
-      @Override
-      public void onDataChange(@NonNull DataSnapshot snapshot) {
-        if (snapshot.exists()) {
-          for (DataSnapshot issue : snapshot.getChildren()) {
-            Flight flight = issue.getValue(Flight.class);
-            if (flight.getTo().equals(to)) {
-              list.add(flight);
-            }
-
-            //To filter with date, uncomment below lines and comment top line
-                      /*  if(flight.getTo().equals(to) && flight.getDate().equals(date)){
-                            list.add(flight);
-                        }*/
-
-            if (!list.isEmpty()) {
-              binding.searchView.setLayoutManager(new LinearLayoutManager(SearchActivity.this, LinearLayoutManager.VERTICAL, false));
-              binding.searchView.setAdapter(new FlightAdapter(list));
-            }
-
-            binding.progressBarSearch.setVisibility(View.GONE);
-          }
-        }
-      }
-
-      @Override
-      public void onCancelled(@NonNull DatabaseError error) {
-
-      }
-    });
+    binding.backBtn.setOnClickListener(v -> finish());
   }
 
   private void getIntentExtra() {
@@ -89,4 +48,51 @@ public class SearchActivity extends BaseActivity {
     date = getIntent().getStringExtra("date");
   }
 
+  private ArrayList<Flight> flightList;
+  private FlightAdapter adapter;
+
+  private void initRecyclerView() {
+    flightList = new ArrayList<>();
+    adapter = new FlightAdapter(flightList);
+    binding.searchView.setLayoutManager(new LinearLayoutManager(this));
+    binding.searchView.setAdapter(adapter);
+
+    binding.progressBarSearch.setVisibility(View.VISIBLE);
+
+
+
+  }
+
+  private void fetchFlightsFromFirebase() {
+    DatabaseReference myRef = FirebaseDatabase.getInstance().getReference("Flights");
+    Query query = myRef.orderByChild("from").equalTo(from);
+
+    query.addListenerForSingleValueEvent(new ValueEventListener() {
+      @Override
+      public void onDataChange(@NonNull DataSnapshot snapshot) {
+        flightList.clear();
+
+        if (snapshot.exists()) {
+          for (DataSnapshot data : snapshot.getChildren()) {
+            Flight flight = data.getValue(Flight.class);
+            if (flight != null && flight.getTo().equals(to)) {
+              flightList.add(flight);
+            }
+
+          }
+        }
+
+        adapter.notifyDataSetChanged();
+        binding.progressBarSearch.setVisibility(View.GONE);
+
+
+      }
+
+      @Override
+      public void onCancelled(@NonNull DatabaseError error) {
+        Log.e("SearchActivity", "Firebase error: " + error.getMessage());
+        binding.progressBarSearch.setVisibility(View.GONE);
+      }
+    });
+  }
 }
